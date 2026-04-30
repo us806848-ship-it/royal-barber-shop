@@ -1,113 +1,913 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="ru" class="scroll-smooth">
 <head>
-  <title>My Finance Tracker</title>
-  <style>
-    body {
-      font-family: Arial;
-      max-width: 600px;
-      margin: auto;
-      padding: 20px;
-    }
-    input, select, button {
-      margin: 5px 0;
-      padding: 8px;
-      width: 100%;
-    }
-    .card {
-      border: 1px solid #ccc;
-      padding: 10px;
-      margin-top: 10px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Barber Shop | Премиум груминг в Семее</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        neon: {
+                            green: '#39ff14',
+                            dark: '#22c55e',
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#171717',
+                            700: '#262626',
+                            600: '#404040',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Oswald', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 4px;
+        }
+        
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.8) 100%);
+        }
+        
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(245, 158, 11, 0.15);
+        }
+        
+        .gallery-item {
+            overflow: hidden;
+        }
+        .gallery-item img {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .barber-card:hover .barber-overlay {
+            opacity: 1;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .btn-shine:hover::before {
+            left: 100%;
+        }
+        
+        .testimonial-slide {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .testimonial-slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .deco-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #39ff14);
+        }
+    </style>
 </head>
+<body class="bg-dark-900 text-white">
 
-<body>
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-crown text-gold-500 text-2xl"></i>
+                    <span class="font-display text-2xl font-bold tracking-wider text-white">ROYAL<span class="text-gold-500">BARBER</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-300 hover:text-gold-500 transition-colors text-sm uppercase tracking-widest font-medium">Главная</a>
+                    <a href="#about" class="text-gray-300 hover:text-gold-500 transition-colors text-sm uppercase tracking-widest font-medium">О нас</a>
+                    <a href="#services" class="text-gray-300 hover:text-gold-500 transition-colors text-sm uppercase tracking-widest font-medium">Услуги</a>
+                    <a href="#gallery" class="text-gray-300 hover:text-gold-500 transition-colors text-sm uppercase tracking-widest font-medium">Галерея</a>
+                    <a href="#team" class="text-gray-300 hover:text-gold-500 transition-colors text-sm uppercase tracking-widest font-medium">Команда</a>
+                    <a href="#booking" class="bg-gold-500 text-black px-6 py-2 rounded-sm font-bold uppercase tracking-wider hover:bg-gold-400 transition-all btn-shine">Записаться</a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-t border-dark-700 mt-4">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#home" class="block text-gray-300 hover:text-gold-500 py-2">Главная</a>
+                <a href="#about" class="block text-gray-300 hover:text-gold-500 py-2">О нас</a>
+                <a href="#services" class="block text-gray-300 hover:text-gold-500 py-2">Услуги</a>
+                <a href="#gallery" class="block text-gray-300 hover:text-gold-500 py-2">Галерея</a>
+                <a href="#team" class="block text-gray-300 hover:text-gold-500 py-2">Команда</a>
+                <a href="#booking" class="block bg-gold-500 text-black px-6 py-3 text-center font-bold mt-4">Записаться</a>
+            </div>
+        </div>
+    </nav>
 
-  <h2>💰 Finance Tracker</h2>
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1599351431202-0e671340044d?w=1920&q=80" alt="Барбершоп" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark-900/60 via-dark-900/40 to-dark-900"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="mb-6 inline-block">
+                <div class="deco-line mx-auto mb-4"></div>
+                <span class="text-gold-500 uppercase tracking-[0.3em] text-sm font-semibold">С 2018 года • Семей, Казахстан</span>
+            </div>
+            
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight">
+                <span class="block text-white">Точность.</span>
+                <span class="block text-gold-gradient">Стиль.</span>
+                <span class="block text-white">Уверенность.</span>
+            </h1>
+            
+            <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light">
+                Премиальный груминг в самом сердце Семея. Где традиции встречаются с современным стилем.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#booking" class="bg-gold-500 text-black px-10 py-4 rounded-sm font-bold uppercase tracking-wider hover:bg-gold-400 transition-all btn-shine text-lg">
+                    Записаться
+                </a>
+                <a href="#services" class="border-2 border-white/30 text-white px-10 py-4 rounded-sm font-bold uppercase tracking-wider hover:border-gold-500 hover:text-gold-500 transition-all text-lg backdrop-blur-sm">
+                    Наши услуги
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white/50 hover:text-gold-500 transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
 
-  <h3>Balance: <span id="balance">0</span></h3>
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-dark-900 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-gold-500/5 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <div class="deco-line mb-6"></div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">
+                        Королевский <span class="text-gold-500">Опыт</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-6 leading-relaxed">
+                        С 2018 года Royal Barber Shop является главным местом для мужского груминга в Семее. Мы сочетаем классические техники барберинга с современным стилем, чтобы предоставить непревзойденный сервис.
+                    </p>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Наши мастера-барберы обучены последним трендам — от скин-фейдов до моделирования бороды — гарантируя, что каждый клиент уходит выглядяще остро и чувствуя себя уверенно.
+                    </p>
+                    
+                    <div class="grid grid-cols-3 gap-8 mb-8">
+                        <div class="text-center">
+                            <span class="font-display text-4xl font-bold text-gold-500 block">6+</span>
+                            <span class="text-gray-500 text-sm uppercase tracking-wider">Лет опыта</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="font-display text-4xl font-bold text-gold-500 block">10k+</span>
+                            <span class="text-gray-500 text-sm uppercase tracking-wider">Клиентов</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="font-display text-4xl font-bold text-gold-500 block">5</span>
+                            <span class="text-gray-500 text-sm uppercase tracking-wider">Мастеров</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#team" class="inline-flex items-center text-gold-500 hover:text-gold-400 font-semibold uppercase tracking-wider transition-colors">
+                        Познакомьтесь с командой <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 fade-in">
+                    <div class="space-y-4 mt-8">
+                        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&q=80" alt="Барбер за работой" class="w-full h-64 object-cover rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=80" alt="Интерьер барбершопа" class="w-full h-48 object-cover rounded-sm">
+                    </div>
+                    <div class="space-y-4">
+                        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&q=80" alt="Детали стрижки" class="w-full h-48 object-cover rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1593702295094-aea7b6c76a74?w=400&q=80" alt="Стрижка бороды" class="w-full h-64 object-cover rounded-sm">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <h3>Add Transaction</h3>
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-dark-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <div class="deco-line mx-auto mb-6"></div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">
+                    Наши <span class="text-gold-500">Услуги</span>
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Премиальные услуги груминга, созданные под ваш стиль. Каждая стрижка — это произведение искусства.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="service-card bg-dark-700 p-8 rounded-sm border border-dark-600 hover:border-gold-500/50 group fade-in">
+                    <div class="w-16 h-16 bg-gold-500/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold-500/20 transition-colors">
+                        <i class="fas fa-cut text-gold-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Стрижка</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Классические или современные стрижки, подобранные под форму вашего лица и предпочтения.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-dark-600">
+                        <span class="text-gold-500 font-display text-2xl font-bold">3 500 ₸</span>
+                        <span class="text-gray-500 text-sm">45 мин</span>
+                    </div>
+                </div>
+                
+                <div class="service-card bg-dark-700 p-8 rounded-sm border border-dark-600 hover:border-gold-500/50 group fade-in">
+                    <div class="w-16 h-16 bg-gold-500/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold-500/20 transition-colors">
+                        <i class="fas fa-user text-gold-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Стрижка бороды</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Точное моделирование и подравнивание бороды для четкого и выразительного образа.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-dark-600">
+                        <span class="text-gold-500 font-display text-2xl font-bold">3 500 ₸</span>
+                        <span class="text-gray-500 text-sm">30 мин</span>
+                    </div>
+                </div>
+                
+                <div class="service-card bg-dark-700 p-8 rounded-sm border border-dark-600 hover:border-gold-500/50 group fade-in">
+                    <div class="w-16 h-16 bg-gold-500/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold-500/20 transition-colors">
+                        <i class="fas fa-wind text-gold-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Фейд и укладка</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Экспертные техники фейда с премиальными стайлинговыми средствами.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-dark-600">
+                        <span class="text-gold-500 font-display text-2xl font-bold">4 500 ₸</span>
+                        <span class="text-gray-500 text-sm">60 мин</span>
+                    </div>
+                </div>
+                
+                <div class="service-card bg-dark-700 p-8 rounded-sm border border-dark-600 hover:border-gold-500/50 group fade-in">
+                    <div class="w-16 h-16 bg-gold-500/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold-500/20 transition-colors">
+                        <i class="fas fa-child text-gold-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3">Детская стрижка</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Нежный и терпеливый сервис для юных джентльменов от 0 до 12 лет.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-dark-600">
+                        <span class="text-gold-500 font-display text-2xl font-bold">4 000 ₸</span>
+                        <span class="text-gray-500 text-sm">30 мин</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 grid md:grid-cols-3 gap-6 fade-in">
+                <div class="bg-dark-700/50 p-6 rounded-sm border border-dark-600 flex items-center space-x-4 hover:border-gold-500/30 transition-colors">
+                    <i class="fas fa-fire text-neon-green text-xl"></i>
+                    <div>
+                        <h4 class="font-bold">Тонирование бороды</h4>
+                        <p class="text-gold-500 font-display text-xl">3 500 ₸</p>
+                    </div>
+                </div>
+                <div class="bg-dark-700/50 p-6 rounded-sm border border-dark-600 flex items-center space-x-4 hover:border-gold-500/30 transition-colors">
+                    <i class="fas fa-spa text-neon-green text-xl"></i>
+                    <div>
+                        <h4 class="font-bold">Бритье горячим полотенцем</h4>
+                        <p class="text-gold-500 font-display text-xl">5 000 ₸</p>
+                    </div>
+                </div>
+                <div class="bg-dark-700/50 p-6 rounded-sm border border-dark-600 flex items-center space-x-4 hover:border-gold-500/30 transition-colors">
+                    <i class="fas fa-star text-neon-green text-xl"></i>
+                    <div>
+                        <h4 class="font-bold">Полный комплекс</h4>
+                        <p class="text-gold-500 font-display text-xl">8 000 ₸</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <input id="amount" type="number" placeholder="Amount">
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <div class="deco-line mx-auto mb-6"></div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">
+                    Галерея <span class="text-gold-500">Стилей</span>
+                </h2>
+                <p class="text-gray-400 text-lg">Посмотрите наши последние работы и стрижки</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="gallery-item rounded-sm cursor-pointer fade-in">
+                    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400&q=80" alt="Фейд стрижка" class="w-full h-64 object-cover">
+                </div>
+                <div class="gallery-item rounded-sm cursor-pointer fade-in">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&q=80" alt="Стиль бороды" class="w-full h-64 object-cover">
+                </div>
+                <div class="gallery-item rounded-sm cursor-pointer fade-in">
+                    <img src="https://images.unsplash.com/photo-1599351431613-18ef1fdd27e1?w=400&q=80" alt="Классическая стрижка" class="w-full h-64 object-cover">
+                </div>
+                <div class="gallery-item rounded-sm cursor-pointer fade-in">
+                    <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400&q=80" alt="Современный стиль" class="w-full h-64 object-cover">
+                </div>
+                <div class="gallery-item rounded-sm cursor-pointer fade-in">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=80" alt="Тейпер фейд" class="w-full h-64 object-cover">
+                </div>
+                <div class="gallery-item rounded-sm cursor-pointer fade-in">
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&q=80" alt="Подравнивание бороды" class="w-full h-64 object-cover">
+                </div>
+                <div class="gallery-item rounded-sm cursor-pointer fade-in">
+                    <img src="https://images.unsplash.com/photo-1593702295094-aea7b6c76a74?w=400&q=80" alt="Дизайн волос" class="w-full h-64 object-cover">
+                </div>
+                <div class="gallery-item rounded-sm cursor-pointer fade-in">
+                    <img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=400&q=80" alt="Стрижка машинкой" class="w-full h-64 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <select id="currency">
-    <option value="KZT">Tenge (KZT)</option>
-    <option value="USD">Dollar (USD)</option>
-    <option value="INR">Rupee (INR)</option>
-    <option value="AED">Dirham (AED)</option>
-  </select>
+    <!-- Team Section -->
+    <section id="team" class="py-24 bg-dark-800 relative">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LCAyNTUsIDI1NSwgMC4wNSkiLz48L3N2Zz4=')] opacity-20"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in">
+                <div class="deco-line mx-auto mb-6"></div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">
+                    Познакомьтесь с <span class="text-gold-500">Мастерами</span>
+                </h2>
+                <p class="text-gray-400 text-lg">Экспертные барберы, преданные своему делу</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="barber-card group relative overflow-hidden rounded-sm fade-in">
+                    <img src="https://images.unsplash.com/photo-1618077360395-f3068be8e001?w=400&q=80" alt="Мастер-барбер" class="w-full h-96 object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500">
+                    <div class="barber-overlay absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/50 to-transparent opacity-90 transition-opacity">
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <span class="text-neon-green text-xs uppercase tracking-widest font-semibold mb-2 block">Мастер-барбер</span>
+                            <h3 class="font-display text-2xl font-bold text-white mb-1">Азамат</h3>
+                            <p class="text-gray-400 text-sm mb-4">Более 8 лет опыта. Специалист по классическим стрижкам и бритью горячим полотенцем.</p>
+                            <div class="flex space-x-3">
+                                <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold-500 hover:text-black transition-all">
+                                    <i class="fab fa-instagram text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="barber-card group relative overflow-hidden rounded-sm fade-in">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&q=80" alt="Специалист по фейдам" class="w-full h-96 object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500">
+                    <div class="barber-overlay absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/50 to-transparent opacity-90 transition-opacity">
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <span class="text-neon-green text-xs uppercase tracking-widest font-semibold mb-2 block">Специалист по фейдам</span>
+                            <h3 class="font-display text-2xl font-bold text-white mb-1">Дмитрий</h3>
+                            <p class="text-gray-400 text-sm mb-4">Точные фейды и современный стайлинг. Мастер четких контуров.</p>
+                            <div class="flex space-x-3">
+                                <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold-500 hover:text-black transition-all">
+                                    <i class="fab fa-instagram text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="barber-card group relative overflow-hidden rounded-sm fade-in">
+                    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400&q=80" alt="Эксперт по бороде" class="w-full h-96 object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500">
+                    <div class="barber-overlay absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/50 to-transparent opacity-90 transition-opacity">
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <span class="text-neon-green text-xs uppercase tracking-widest font-semibold mb-2 block">Эксперт по бороде</span>
+                            <h3 class="font-display text-2xl font-bold text-white mb-1">Ерлан</h3>
+                            <p class="text-gray-400 text-sm mb-4">Художник по моделированию и тонированию бороды. Преображает лица ежедневно.</p>
+                            <div class="flex space-x-3">
+                                <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold-500 hover:text-black transition-all">
+                                    <i class="fab fa-instagram text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="barber-card group relative overflow-hidden rounded-sm fade-in">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=80" alt="Директор по стилю" class="w-full h-96 object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500">
+                    <div class="barber-overlay absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/50 to-transparent opacity-90 transition-opacity">
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <span class="text-neon-green text-xs uppercase tracking-widest font-semibold mb-2 block">Директор по стилю</span>
+                            <h3 class="font-display text-2xl font-bold text-white mb-1">Руслан</h3>
+                            <p class="text-gray-400 text-sm mb-4">Креативный директор. Расширяет границы с арт-дизайном волос и креативными стрижками.</p>
+                            <div class="flex space-x-3">
+                                <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold-500 hover:text-black transition-all">
+                                    <i class="fab fa-instagram text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <select id="type">
-    <option value="income">Income</option>
-    <option value="expense">Expense</option>
-  </select>
+    <!-- Booking Section -->
+    <section id="booking" class="py-24 bg-dark-900 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent opacity-30"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <div class="deco-line mx-auto mb-6"></div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">
+                    Забронируйте <span class="text-gold-500">Место</span>
+                </h2>
+                <p class="text-gray-400 text-lg">Зарезервируйте свое место в кресле. Также принимаем без записи.</p>
+            </div>
+            
+            <div class="bg-dark-800 p-8 md:p-12 rounded-sm border border-dark-600 shadow-2xl fade-in">
+                <form id="booking-form" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Ваше имя</label>
+                            <input type="text" required class="w-full bg-dark-700 border border-dark-600 rounded-sm px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors" placeholder="Иван Иванов">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Номер телефона</label>
+                            <input type="tel" required class="w-full bg-dark-700 border border-dark-600 rounded-sm px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors" placeholder="+7 (7__) ___-__-__">
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Услуга</label>
+                            <select required class="w-full bg-dark-700 border border-dark-600 rounded-sm px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors">
+                                <option value="">Выберите услугу</option>
+                                <option value="haircut">Стрижка — 3 500 ₸</option>
+                                <option value="beard">Стрижка бороды — 3 500 ₸</option>
+                                <option value="fade">Фейд и укладка — 4 500 ₸</option>
+                                <option value="kids">Детская стрижка — 4 000 ₸</option>
+                                <option value="toning">Тонирование бороды — 3 500 ₸</option>
+                                <option value="shave">Бритье горячим полотенцем — 5 000 ₸</option>
+                                <option value="full">Полный комплекс — 8 000 ₸</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Барбер (по желанию)</label>
+                            <select class="w-full bg-dark-700 border border-dark-600 rounded-sm px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors">
+                                <option value="">Любой свободный</option>
+                                <option value="azamat">Азамат — Мастер-барбер</option>
+                                <option value="dmitry">Дмитрий — Специалист по фейдам</option>
+                                <option value="yerlan">Ерлан — Эксперт по бороде</option>
+                                <option value="ruslan">Руслан — Директор по стилю</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Дата</label>
+                            <input type="date" required class="w-full bg-dark-700 border border-dark-600 rounded-sm px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Время</label>
+                            <select required class="w-full bg-dark-700 border border-dark-600 rounded-sm px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors">
+                                <option value="">Выберите время</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                                <option value="18:00">18:00</option>
+                                <option value="19:00">19:00</option>
+                                <option value="20:00">20:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-gold-500 text-black py-4 rounded-sm font-bold uppercase tracking-wider hover:bg-gold-400 transition-all btn-shine text-lg mt-4">
+                        Подтвердить запись
+                    </button>
+                </form>
+                
+                <div class="mt-8 pt-8 border-t border-dark-600 flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="https://wa.me/77001234567" target="_blank" class="flex items-center justify-center space-x-2 bg-neon-green/10 border border-neon-green/30 text-neon-green px-6 py-3 rounded-sm hover:bg-neon-green/20 transition-all">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                        <span class="font-semibold">Записаться в WhatsApp</span>
+                    </a>
+                    <a href="tel:+77001234567" class="flex items-center justify-center space-x-2 bg-white/5 border border-white/20 text-white px-6 py-3 rounded-sm hover:bg-white/10 transition-all">
+                        <i class="fas fa-phone text-xl"></i>
+                        <span class="font-semibold">Позвонить</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <select id="source">
-    <option value="cash">Cash</option>
-    <option value="bank">Bank</option>
-    <option value="crypto">Crypto</option>
-  </select>
+    <!-- Testimonials Section -->
+    <section class="py-24 bg-dark-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <div class="deco-line mx-auto mb-6"></div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">
+                    Отзывы <span class="text-gold-500">Клиентов</span>
+                </h2>
+            </div>
+            
+            <div class="relative fade-in">
+                <div id="testimonial-container" class="bg-dark-700 p-8 md:p-12 rounded-sm border border-dark-600">
+                    <div class="testimonial-slide active text-center">
+                        <div class="flex justify-center mb-6">
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                        </div>
+                        <p class="text-xl md:text-2xl text-gray-300 italic mb-8 leading-relaxed">
+                            "Лучший барбершоп в Семее! Азамат сделал мне самый чистый фейд в моей жизни. Атмосфера премиальная, сервис на высшем уровне."
+                        </p>
+                        <div>
+                            <h4 class="font-display text-xl font-bold text-white">Нурсултан К.</h4>
+                            <p class="text-gold-500 text-sm uppercase tracking-wider">Постоянный клиент</p>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-slide text-center">
+                        <div class="flex justify-center mb-6">
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                        </div>
+                        <p class="text-xl md:text-2xl text-gray-300 italic mb-8 leading-relaxed">
+                            "Я езжу сюда 30 минут только чтобы подстричь бороду. Ерлан — настоящий художник в моделировании бороды. Очень рекомендую!"
+                        </p>
+                        <div>
+                            <h4 class="font-display text-xl font-bold text-white">Арман Т.</h4>
+                            <p class="text-gold-500 text-sm uppercase tracking-wider">Любитель бороды</p>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-slide text-center">
+                        <div class="flex justify-center mb-6">
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                        </div>
+                        <p class="text-xl md:text-2xl text-gray-300 italic mb-8 leading-relaxed">
+                            "Привела сына на первую стрижку, и они были так терпеливы с ним. Детский сервис отличный. Теперь он любит ходить к барберу!"
+                        </p>
+                        <div>
+                            <h4 class="font-display text-xl font-bold text-white">Диана М.</h4>
+                            <p class="text-gold-500 text-sm uppercase tracking-wider">Родитель</p>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-slide text-center">
+                        <div class="flex justify-center mb-6">
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star text-gold-500 text-xl"></i>
+                            <i class="fas fa-star-half-alt text-gold-500 text-xl"></i>
+                        </div>
+                        <p class="text-xl md:text-2xl text-gray-300 italic mb-8 leading-relaxed">
+                            "Бритье горячим полотенцем — невероятный опыт. Настоящее старое барберство в современном стиле. Royal Barber теперь мой еженедельный ритуал."
+                        </p>
+                        <div>
+                            <h4 class="font-display text-xl font-bold text-white">Серик Б.</h4>
+                            <p class="text-gold-500 text-sm uppercase tracking-wider">Владелец бизнеса</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center mt-8 space-x-4">
+                    <button onclick="changeSlide(-1)" class="w-12 h-12 border border-dark-600 rounded-full flex items-center justify-center hover:border-gold-500 hover:text-gold-500 transition-all">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="flex space-x-2 items-center" id="slide-dots">
+                        <span class="w-3 h-3 bg-gold-500 rounded-full cursor-pointer slide-dot" onclick="goToSlide(0)"></span>
+                        <span class="w-3 h-3 bg-dark-600 rounded-full cursor-pointer slide-dot" onclick="goToSlide(1)"></span>
+                        <span class="w-3 h-3 bg-dark-600 rounded-full cursor-pointer slide-dot" onclick="goToSlide(2)"></span>
+                        <span class="w-3 h-3 bg-dark-600 rounded-full cursor-pointer slide-dot" onclick="goToSlide(3)"></span>
+                    </div>
+                    <button onclick="changeSlide(1)" class="w-12 h-12 border border-dark-600 rounded-full flex items-center justify-center hover:border-gold-500 hover:text-gold-500 transition-all">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<button onclick="addTransaction()">Add</button>
+    <!-- Location & Contact -->
+    <section class="py-24 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <div class="deco-line mb-6"></div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">
+                        Найдите нас в <span class="text-gold-500">Семее</span>
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gold-500/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-gold-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Адрес</h4>
+                                <p class="text-gray-400">Улица Тельмана Уранхаева, 28<br>Семей, Казахстан</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gold-500/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-gold-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Часы работы</h4>
+                                <p class="text-gray-400">Пн - Вс: 10:00 - 21:00<br><span class="text-neon-green">Сейчас открыто</span></p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gold-500/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-gold-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Контакты</h4>
+                                <p class="text-gray-400">+7 (700) 123-45-67</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gold-500/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fab fa-instagram text-gold-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Instagram</h4>
+                                <a href="#" class="text-gray-400 hover:text-gold-500 transition-colors">@royalbarber_semey</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex space-x-4">
+                        <a href="https://wa.me/77001234567" target="_blank" class="w-12 h-12 bg-neon-green/10 rounded-full flex items-center justify-center hover:bg-neon-green/20 transition-all text-neon-green">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gold-500/10 rounded-full flex items-center justify-center hover:bg-gold-500/20 transition-all text-gold-500">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center hover:bg-blue-500/20 transition-all text-blue-500">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="h-96 lg:h-auto rounded-sm overflow-hidden border border-dark-600 fade-in">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2572.5!2d80.25!3d50.42!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTDCsDI1JzEyLjAiTiA4MMKwMTUnMDAuMCJF!5e0!3m2!1sru!2skz!4v1600000000000!5m2!1sru!2skz" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; filter: invert(90%) hue-rotate(180deg);" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <h3>Transactions</h3>
-  <div id="list"></div>
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-dark-700 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <i class="fas fa-crown text-gold-500 text-3xl"></i>
+                        <span class="font-display text-3xl font-bold tracking-wider text-white">ROYAL<span class="text-gold-500">BARBER</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        Главное место для мужского груминга в Семее. Где точность встречается со стилем, и каждый клиент уходит с уверенностью.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-gold-500 transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-gold-500 transition-colors"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-gold-500 transition-colors"><i class="fab fa-tiktok text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-display text-lg font-bold mb-6 text-white">Быстрые ссылки</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-gold-500 transition-colors">Главная</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-gold-500 transition-colors">О нас</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-gold-500 transition-colors">Услуги</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-gold-500 transition-colors">Галерея</a></li>
+                        <li><a href="#booking" class="text-gray-400 hover:text-gold-500 transition-colors">Записаться</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-display text-lg font-bold mb-6 text-white">Часы работы</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex justify-between">
+                            <span>Пн - Пт</span>
+                            <span class="text-white">10:00 - 21:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Суббота</span>
+                            <span class="text-white">10:00 - 21:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Воскресенье</span>
+                            <span class="text-white">10:00 - 21:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-dark-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2024 Royal Barber Shop. Все права защищены.</p>
+                <p class="text-gray-600 text-sm mt-2 md:mt-0">Создано с точностью в Семее, Казахстан</p>
+            </div>
+        </div>
+    </footer>
 
-  <script>
-    let transactions = JSON.parse(localStorage.getItem("data")) || [];
-
-    function save() {
-      localStorage.setItem("data", JSON.stringify(transactions));
-    }
-
-    function addTransaction() {
-      const amount = document.getElementById("amount").value;
-      const currency = document.getElementById("currency").value;
-      const type = document.getElementById("type").value;
-      const source = document.getElementById("source").value;
-
-      const tx = {
-        amount: Number(amount),
-        currency,
-        type,
-        source,
-        date: new Date().toLocaleDateString()
-      };
-
-      transactions.push(tx);
-      save();
-      render();
-    }
-
-    function render() {
-      const list = document.getElementById("list");
-      list.innerHTML = "";
-
-      let balance = 0;
-
-      transactions.forEach(t => {
-        const div = document.createElement("div");
-        div.className = "card";
-
-        div.innerHTML = `
-          ${t.type.toUpperCase()} - ${t.amount} ${t.currency}<br>
-          ${t.source} | ${t.date}
-        `;
-
-        list.appendChild(div);
-
-        if (t.type === "income") balance += t.amount;
-        else balance -= t.amount;
-      });
-
-      document.getElementById("balance").innerText = balance;
-    }
-
-    render();
-  </script>
-
+    <script>
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+        
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.slide-dot');
+        
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                dots[i].classList.remove('bg-gold-500');
+                dots[i].classList.add('bg-dark-600');
+            });
+            
+            slides[index].classList.add('active');
+            dots[index].classList.remove('bg-dark-600');
+            dots[index].classList.add('bg-gold-500');
+        }
+        
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            showSlide(currentSlide);
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            showSlide(currentSlide);
+        }
+        
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+        
+        document.getElementById('booking-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Спасибо за заявку на запись! Мы свяжемся с вами в ближайшее время для подтверждения.');
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
